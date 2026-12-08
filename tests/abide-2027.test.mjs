@@ -68,7 +68,7 @@ test("structured event data describes the 2027 event at Macon Coliseum", () => {
 });
 
 test("hero image description gives the 2027 dates", () => {
-  const alt = html.match(/<img src="https:\/\/media\.abide2026\.com\/hero-banner\.webp"[\s\S]*?alt="([^"]*)"/);
+  const alt = html.match(/<img src="https:\/\/media\.abide2026\.com\/hero-banner\.webp(?:\?v=\d+)?"[\s\S]*?alt="([^"]*)"/);
   assert.ok(alt, "hero image not found");
   assertIs2027(alt[1], "hero alt text");
   assert.match(alt[1], /Macon Coliseum/);
