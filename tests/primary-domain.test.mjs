@@ -10,7 +10,7 @@ async function visit(url, { method = "GET" } = {}) {
     request: new Request(url, { method }),
     next: async () => served,
   });
-  return { res, servedSite: res === served };
+  return { res, servedSite: res.status === 200 && (await res.clone().text()) === "site" };
 }
 
 test("abide2026.com redirects permanently to abide2027.com", async () => {
@@ -55,3 +55,26 @@ for (const url of [
     assert.ok(servedSite);
   });
 }
+
+for (const url of ["https://abide2026.pages.dev/", "https://my-branch.abide2026.pages.dev/"]) {
+  test(`${url} asks search engines not to index it`, async () => {
+    const { res } = await visit(url);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("x-robots-tag"), "noindex");
+  });
+}
+
+test("abide2027.com stays indexable", async () => {
+  const { res } = await visit("https://abide2027.com/");
+  assert.equal(res.headers.get("x-robots-tag"), null);
+});
+
+test("the middleware stays off /admin and static assets", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const routes = JSON.parse(await readFile(new URL("../_routes.json", import.meta.url), "utf8"));
+  assert.deepEqual(routes.include, ["/*"]);
+  // /admin/* must skip Functions so the _redirects rule that hides it applies.
+  for (const path of ["/admin/*", "/assets/*", "/dist/*"]) {
+    assert.ok(routes.exclude.includes(path), `${path} not excluded`);
+  }
+});

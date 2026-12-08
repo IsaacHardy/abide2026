@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "description": "Run Functions (host redirects, /api) on pages; skip /admin so _redirects hides it, and skip static assets to save Functions requests.",
+  "include": ["/*"],
+  "exclude": [
+    "/admin/*",
+    "/assets/*",
+    "/dist/*",
+    "/favicon.svg",
+    "/favicon-32.png",
+    "/apple-touch-icon.png"
+  ]
+}
