@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abide2026.com/sitemap.xml
+Sitemap: https://abide2027.com/sitemap.xml
