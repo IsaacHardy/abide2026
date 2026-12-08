@@ -19,16 +19,18 @@ test("the GTM loader script sits at the top of <head>", () => {
   assert.ok(loader, "GTM loader script not found in <head>");
   assert.equal(loader[1], CONTAINER_ID);
 
-  // Google asks for the loader as high in <head> as possible: before any
-  // other script and before the large inlined stylesheet.
-  const firstScript = head.search(/<script\b/);
-  assert.equal(firstScript, loader.index, "GTM loader must be the first script in <head>");
-  assert.ok(loader.index < head.indexOf("<style>"), "GTM loader must come before the inlined CSS");
+  // Google asks for the loader as high in <head> as possible: only the
+  // charset/viewport meta tags may precede it.
+  const beforeLoader = head.slice("<head>".length, loader.index);
+  const tagsBefore = [...beforeLoader.matchAll(/<(?!!--)([^>]+)>/g)].map((m) => m[1]);
+  for (const tag of tagsBefore) {
+    assert.match(tag, /^meta (charset|name="viewport")/, `<${tag}> precedes the GTM loader`);
+  }
 });
 
 test("the GTM noscript iframe opens <body>", () => {
   const noscript = afterBodyOpen.match(
-    /^<body\b[^>]*>\s*(?:<!--[^]*?-->\s*)?<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=([^"]+)"/,
+    /^<body\b[^>]*>\s*(?:<!--[\s\S]*?-->\s*)*<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=([^"]+)"/,
   );
   assert.ok(noscript, "GTM noscript iframe must be the first element after <body>");
   assert.equal(noscript[1], CONTAINER_ID);
@@ -41,6 +43,8 @@ test("the container is installed exactly once", () => {
 
 test("no standalone Google Analytics tag is added", () => {
   // GA4 is configured inside Tag Manager, so gtag.js must not load directly.
-  assert.ok(!html.includes("googletagmanager.com/gtag/js"), "gtag.js found");
-  assert.doesNotMatch(html, /\bG-[A-Z0-9]{6,}\b/, "GA4 measurement id found");
+  // Skip the inlined CSS so minified class names can't trip the id check.
+  const markup = html.replace(/<style>[\s\S]*?<\/style>/g, "");
+  assert.ok(!markup.includes("googletagmanager.com/gtag/js"), "gtag.js found");
+  assert.doesNotMatch(markup, /\bG-[A-Z0-9]{6,}\b/, "GA4 measurement id found");
 });
