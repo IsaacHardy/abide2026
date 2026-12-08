@@ -61,12 +61,22 @@
   },
   {
     "name": "Alexis Brown",
-    "bio": "For years Alexis chased acceptance in all the wrong places and lived a party driven life. After reaching a breaking point, she fully surrendered her life to Jesus and everything changed. He rescued her, gave her a new identity, and filled her life with purpose. Now her heart is to share the Gospel and encourage women that real freedom and hope are found in Christ alone. Alexis' prayer is that every story and conversation points people closer to Jesus.",
+    "bio": "For years Alexis chased acceptance in all the wrong places and lived a party driven life. After reaching a breaking point, she fully surrendered her life to Jesus and everything changed. He rescued her, gave her a new identity, and filled her life with purpose. Now her heart is to share the Gospel through her podcast, Praises in the Pod, and encourage women that real freedom and hope are found in Christ alone. Alexis' prayer is that every story and conversation points people closer to Jesus.",
     "img": "speaker-alexis-brown.webp",
     "alt": "Alexis Brown",
     "focus": "center 20%",
     "cardBg": "#ff8d53",
     "pillBg": "#b7ceca",
     "pillText": "#f26ba4"
+  },
+  {
+    "name": "Sara Forhetz",
+    "bio": "After 17 years as an Emmy-winning television journalist, Sara Forhetz answered God’s call to trade reporting the news for sharing the Good News. Today, God has repurposed her microphone to help others surrender to Jesus and live their faith out loud. Sara now travels as a speaker and evangelist, sharing the hope and freedom of Christ with thousands each year.",
+    "img": "speaker-sara-forhetz.jpg",
+    "alt": "Sara Forhetz",
+    "focus": "center 20%",
+    "cardBg": "#b7ceca",
+    "pillBg": "#f26ba4",
+    "pillText": "#fde6d3"
   }
 ]
