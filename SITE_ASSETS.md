@@ -186,7 +186,7 @@ body {
 - **Date/Location (H1, bold):** "July 31-August 1 | Macon, GA"
 - **Scripture (H2, italic):** "Abide in me, and I in you. As the branch cannot bear fruit by itself, unless it abides in the vine, neither can you, unless you abide in me."
 - **Reference (H2, bold):** "John 15:4"
-- **CTA:** "Buy Tickets" -> https://www.ticketmaster.com/event/0E00643EBA28A733
+- **CTA:** "Buy Tickets" -> https://www.ticketmaster.com/women-in-truth-abide-2027-macon-georgia-08-13-2027/event/0E00656B92D4AA03
 
 ### Speaker Lineup
 1. Hosanna Wong
@@ -319,6 +319,6 @@ body {
 ## 11. PLATFORM INFO
 
 - **Platform:** Shopify (Dawn theme v12.0.0)
-- **Ticket Link:** https://www.ticketmaster.com/event/0E00643EBA28A733
+- **Ticket Link:** https://www.ticketmaster.com/women-in-truth-abide-2027-macon-georgia-08-13-2027/event/0E00656B92D4AA03
 - **Shop domain:** living-truth-designs.myshopify.com
 - **Public domain:** livingtruthco.com
