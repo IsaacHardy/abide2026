@@ -67,16 +67,15 @@
       "availability": "https://schema.org/InStock"
     },
     "performer": [
+      { "@type": "Person", "name": "Lysa TerKeurst" },
       { "@type": "Person", "name": "Hosanna Wong" },
-      { "@type": "Person", "name": "Chrystal Evans Hurst" },
-      { "@type": "Person", "name": "Annie F. Downs" },
       { "@type": "Person", "name": "Courtney Smallbone" },
       { "@type": "Person", "name": "Natalie Runion" },
       { "@type": "Person", "name": "Jess Connolly" },
       { "@type": "Person", "name": "Brittany Tate" },
       { "@type": "Person", "name": "Alexis Brown" },
-      { "@type": "Person", "name": "Leeland" },
-      { "@type": "Person", "name": "Hope Darst" }
+      { "@type": "Person", "name": "Sara Forhetz" },
+      { "@type": "Person", "name": "Leeland" }
     ]
   }
   </script>
@@ -1008,6 +1007,11 @@
             cardBg: b.cardBg || theme.cardBg, pillBg: b.pillBg || theme.pillBg, pillText: b.pillText || theme.pillText
           };
         });
+        // A lone worship leader gets one centered card instead of half a two-column row.
+        var single = bands.length === 1;
+        grid.classList.toggle('md:grid-cols-2', !single);
+        grid.style.maxWidth = single ? '32rem' : '';
+        grid.style.marginInline = single ? 'auto' : '';
         grid.innerHTML = bands.map(worshipCardHtml).join('');
 
         var wraps = grid.querySelectorAll('.fade-in-up');

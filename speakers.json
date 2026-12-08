@@ -1,5 +1,15 @@
 [
   {
+    "name": "Lysa TerKeurst",
+    "bio": "Lysa TerKeurst is president and chief visionary officer of Proverbs 31 Ministries and the author of eight New York Times bestsellers, including I Want to Trust You, but I Don't, Good Boundaries and Goodbyes, Forgiving What You Can't Forget, and It's Not Supposed to Be This Way. But to those who know her best, she's just a simple girl with a well-worn Bible who proclaims hope in the midst of good times and heartbreaking realities. Lysa loves spending time with her family, playing (and often winning) new board games, studying God's Word, and pursuing healing with friends like you.",
+    "img": "speaker-lysa-terkeurst.webp",
+    "alt": "Lysa TerKeurst portrait",
+    "focus": "center 20%",
+    "cardBg": "#b7ceca",
+    "pillBg": "#f0a398",
+    "pillText": "#f26ba4"
+  },
+  {
     "name": "Hosanna Wong",
     "bio": "Hosanna Wong is a speaker, author, and spoken word artist who travels internationally sharing the gospel. Her passion is helping people understand their identity in Christ and walk in the freedom and calling that God has for them.",
     "img": "speaker-hosanna-wong.webp",
@@ -8,26 +18,6 @@
     "cardBg": "#e0dd90",
     "pillBg": "#fde6d3",
     "pillText": "#f26ba4"
-  },
-  {
-    "name": "Chrystal Evans Hurst",
-    "bio": "Chrystal Evans Hurst is a bestselling author, speaker, and the eldest daughter of Dr. Tony Evans. She encourages women to pursue God wholeheartedly, sharing her own experiences of balancing faith, family, and purpose with warmth and vulnerability.",
-    "img": "speaker-chrystal-evans-hurst.webp",
-    "alt": "Chrystal Evans Hurst portrait",
-    "focus": "center 25%",
-    "cardBg": "#b7ceca",
-    "pillBg": "#f0a398",
-    "pillText": "#f26ba4"
-  },
-  {
-    "name": "Annie F. Downs",
-    "bio": "Annie F. Downs is a New York Times bestselling author and the host of the beloved \"That Sounds Fun\" podcast. Known for her joyful spirit and honest storytelling, Annie invites women into deeper conversations about faith, courage, and finding delight in everyday life.",
-    "img": "speaker-annie-f-downs.webp",
-    "alt": "Annie F. Downs smiling at a speaking event",
-    "focus": "center 20%",
-    "cardBg": "#ff8d53",
-    "pillBg": "#f26ba4",
-    "pillText": "#e0dd90"
   },
   {
     "name": "Courtney Smallbone",
@@ -71,12 +61,22 @@
   },
   {
     "name": "Alexis Brown",
-    "bio": "For years Alexis chased acceptance in all the wrong places and lived a party driven life. After reaching a breaking point, she fully surrendered her life to Jesus and everything changed. He rescued her, gave her a new identity, and filled her life with purpose. Now her heart is to share the Gospel and encourage women that real freedom and hope are found in Christ alone. Alexis' prayer is that every story and conversation points people closer to Jesus.",
+    "bio": "For years Alexis chased acceptance in all the wrong places and lived a party driven life. After reaching a breaking point, she fully surrendered her life to Jesus and everything changed. He rescued her, gave her a new identity, and filled her life with purpose. Now her heart is to share the Gospel through her podcast, Praises in the Pod, and encourage women that real freedom and hope are found in Christ alone. Alexis' prayer is that every story and conversation points people closer to Jesus.",
     "img": "speaker-alexis-brown.webp",
     "alt": "Alexis Brown",
     "focus": "center 20%",
     "cardBg": "#ff8d53",
     "pillBg": "#b7ceca",
     "pillText": "#f26ba4"
+  },
+  {
+    "name": "Sara Forhetz",
+    "bio": "After 17 years as an Emmy-winning television journalist, Sara Forhetz answered God’s call to trade reporting the news for sharing the Good News. Today, God has repurposed her microphone to help others surrender to Jesus and live their faith out loud. Sara now travels as a speaker and evangelist, sharing the hope and freedom of Christ with thousands each year.",
+    "img": "speaker-sara-forhetz.jpg",
+    "alt": "Sara Forhetz",
+    "focus": "center 20%",
+    "cardBg": "#b7ceca",
+    "pillBg": "#f26ba4",
+    "pillText": "#fde6d3"
   }
 ]
