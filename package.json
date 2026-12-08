@@ -5,7 +5,8 @@
     "build:css": "npx @tailwindcss/cli -i src/input.css -o dist/output.css --minify",
     "inline:css": "node scripts/inline-css.mjs",
     "build": "npm run build:css && npm run inline:css",
-    "dev": "node scripts/dev.mjs"
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test \"scripts/*.test.mjs\""
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.2.1",
