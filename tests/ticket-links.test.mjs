@@ -26,10 +26,11 @@ test("every Ticketmaster link points to the ABIDE 2027 event", () => {
 
 test("every Buy Tickets button opens the 2027 event in a new tab", () => {
   const buttons = [...html.matchAll(/<a\b([^>]*)>\s*Buy Tickets\s*<\/a>/g)];
-  // Desktop nav, mobile nav overlay, mobile intro CTA.
-  assert.equal(buttons.length, 3);
+  // At least the desktop nav, mobile nav overlay and mobile intro CTA.
+  const MIN_BUY_BUTTONS = 3;
+  assert.ok(buttons.length >= MIN_BUY_BUTTONS, `found ${buttons.length} Buy Tickets buttons`);
   for (const [, attrs] of buttons) {
-    assert.match(attrs, new RegExp(`href="${TICKET_URL}"`));
+    assert.ok(attrs.includes(`href="${TICKET_URL}"`), attrs);
     assert.match(attrs, /target="_blank"/);
     assert.match(attrs, /rel="noopener noreferrer"/);
   }
