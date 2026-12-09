@@ -142,9 +142,121 @@ body {
 .mobile-nav-overlay.open a:nth-child(5) { transition-delay: 0.32s; }
 .mobile-nav-overlay.open a:nth-child(6) { transition-delay: 0.38s; }
 
-/* ---- Hero ---- */
-.hero-vignette {
+/* ---- Hero ----
+   The hero artwork is a square image: a soft four-corner gradient with the
+   title, dates and venue in the middle. We size the square so the artwork's
+   text block always fits on screen between the fixed nav and the wave
+   divider, then continue the artwork's own gradient around it so the image
+   edges disappear at any aspect ratio.
+
+   Measured from the artwork (all hero files share the same template):
+   - corners: top-left #efa094, top-right #ef6da1, bottom-left #f78e57,
+     bottom-right #cb7879 (the background is an exact bilinear blend)
+   - text block: 11% to 83% of the height (72% tall), 2% to 98% of the width
+   If a future hero uses different corner colours, update --hero-tl..br. */
+#hero {
+  --hero-tl: #efa094;
+  --hero-tr: #ef6da1;
+  --hero-bl: #f78e57;
+  --hero-br: #cb7879;
+  --hero-text-top: 0.11;
+  --hero-text-height: 0.72;
+
+  --hero-nav: 96px;    /* nav: h-20 logo + py-2 */
+  --hero-wave: 4rem;   /* wave divider: h-16 / -mt-16 */
+  --hero-gap: 1rem;    /* breathing room above and below the text */
+  --hero-screen: max(100vh, 30rem);
+
+  /* Square size: as wide as the screen allows, and small enough that the
+     text block fits between nav and wave. */
+  --hero-size: min(
+    var(--hero-width, 100vw),
+    (var(--hero-screen) - var(--hero-nav) - var(--hero-wave) - 2 * var(--hero-gap)) / var(--hero-text-height)
+  );
+  /* Hero height: the full screen, or less when the screen is narrow and
+     the artwork does not need it (phones in portrait). */
+  --hero-height: min(
+    var(--hero-screen),
+    var(--hero-nav) + var(--hero-wave) + 2 * var(--hero-gap) + var(--hero-text-height) * var(--hero-size)
+  );
+  /* Where the square starts, so its text starts just under the nav. */
+  --hero-top: calc(var(--hero-nav) + var(--hero-gap) - var(--hero-text-top) * var(--hero-size));
+
   position: relative;
+  height: var(--hero-height);
+  overflow: hidden;
+  isolation: isolate;
+  /* Left edge of the artwork's gradient, carried up and down past the image. */
+  background: linear-gradient(
+    to bottom,
+    var(--hero-tl) var(--hero-top),
+    var(--hero-bl) calc(var(--hero-top) + var(--hero-size))
+  );
+}
+@supports (height: 100svh) {
+  #hero { --hero-screen: max(100svh, 30rem); }
+}
+/* Measure the page width without the scrollbar (100vw includes it). */
+.hero-frame { container-type: inline-size; }
+@supports (width: 1cqw) {
+  #hero { --hero-width: 100cqw; }
+}
+@media (min-width: 640px) {
+  #hero { --hero-wave: 6rem; }   /* sm:h-24 / sm:-mt-24 */
+}
+@media (min-width: 768px) {
+  #hero { --hero-nav: 104px; }   /* md:h-24 logo + md:py-1 */
+}
+/* Right edge of the gradient, faded in across the image's width, which
+   rebuilds the artwork's four-corner blend everywhere around it. */
+#hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    var(--hero-tr) var(--hero-top),
+    var(--hero-br) calc(var(--hero-top) + var(--hero-size))
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent calc(50% - var(--hero-size) / 2),
+    #000 calc(50% + var(--hero-size) / 2)
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(50% - var(--hero-size) / 2),
+    #000 calc(50% + var(--hero-size) / 2)
+  );
+}
+/* Film grain to match the artwork's texture. */
+#hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.6 -0.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-art {
+  position: absolute;
+  top: var(--hero-top);
+  left: calc(50% - var(--hero-size) / 2);
+  width: var(--hero-size);
+  height: var(--hero-size);
+  max-width: none;
+  /* Soften the image's own edges into the surrounding gradient. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 2%, #000 98%, transparent),
+    linear-gradient(to bottom, transparent, #000 2%, #000 98%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 2%, #000 98%, transparent),
+    linear-gradient(to bottom, transparent, #000 2%, #000 98%, transparent);
+  mask-composite: intersect;
 }
 
 /* ---- Scroll Indicator ---- */
