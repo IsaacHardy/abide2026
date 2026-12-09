@@ -1,5 +1,8 @@
 const MEDIA_HOST = "https://media.abide2026.com";
 const IMAGE_EXT = /\.(webp|png|jpe?g|svg|avif)$/i;
+// Site images that had to be uploaded with the "partner-" prefix (the only
+// general upload slot in admin) but are not sponsor logos.
+const NOT_PARTNERS = new Set(["partner-community-photo-2027.webp"]);
 
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { "cache-control": "no-store" } });
@@ -27,7 +30,7 @@ export async function onRequestGet({ env }) {
   do {
     const page = await env.MEDIA_BUCKET.list({ prefix: "partner-", cursor, limit: 1000 });
     for (const obj of page.objects) {
-      if (!IMAGE_EXT.test(obj.key)) continue;
+      if (!IMAGE_EXT.test(obj.key) || NOT_PARTNERS.has(obj.key)) continue;
       partners.push({ key: obj.key, alt: altFromKey(obj.key), url: `${MEDIA_HOST}/${obj.key}` });
     }
     cursor = page.truncated ? page.cursor : undefined;
